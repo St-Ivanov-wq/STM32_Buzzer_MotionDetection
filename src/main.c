@@ -34,7 +34,7 @@ int main(void) {
 static void MX_GPIO_Init(void) {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    // CRITICAL UPDATE: Enable the clocks for GPIO Port C and Port F
+    // Enable the clocks for GPIO Port C and Port F
     __HAL_RCC_GPIOC_CLK_ENABLE();
     __HAL_RCC_GPIOF_CLK_ENABLE();
 
@@ -44,7 +44,7 @@ static void MX_GPIO_Init(void) {
     GPIO_InitStruct.Pull = GPIO_NOPULL; // The module already has a pull-up resistor
     HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-    // 2. Configure PF4 as Output (KY-012 Buzzer via 220-ohm resistor)
+    // 2. Configure PF4 as Output (KY-012 Buzzer via 100-ohm resistor)
     GPIO_InitStruct.Pin = GPIO_PIN_4;
     GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP; // Push-Pull output
     GPIO_InitStruct.Pull = GPIO_NOPULL;
